@@ -18,6 +18,13 @@ export const cmsTables = [
     viewMode: "list",
     backupRef: null,
   },
+  {
+    id: "settings",
+    name: "Settings",
+    viewMode: "list",
+    singleRow: true,
+    backupRef: null,
+  },
 ];
 
 export const fieldsConfig = {
@@ -76,6 +83,20 @@ export const fieldsConfig = {
       type: "fileImg",
       label: "Thumbnail",
       required: false,
+      hidden: false,
+    },
+    sortOrder: { type: "integer", label: "", required: true, hidden: true },
+    createdAt: { type: "date", label: "", required: true, hidden: true },
+    updatedAt: { type: "date", label: "", required: true, hidden: true },
+  },
+
+  settings: {
+    id: { type: "integer", label: "", required: true, hidden: true },
+    title: { type: "text", label: "", required: true, hidden: true },
+    emailFrom: {
+      type: "text",
+      label: "Avsändare för e-post",
+      required: true,
       hidden: false,
     },
     sortOrder: { type: "integer", label: "", required: true, hidden: true },

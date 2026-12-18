@@ -1,3 +1,5 @@
+import { useDrizzle } from "~~/server/db/client.ts";
+import { getEmailFrom } from "../utils/mailgun/email-from.js";
 import { sendEmail } from "../utils/mailgun/send-email.js";
 import { messageMember } from "../content/message-member.js";
 import { checkLogin } from "../utils/check-login.js";
@@ -23,8 +25,9 @@ export default defineEventHandler(async (event) => {
     });
   }
 
+  const db = useDrizzle(event.context.cloudflare.env.DB);
   const toOwner = await sendEmail(
-    config.emailFrom,
+    await getEmailFrom(db),
     config.emailTo,
     "Kontakt som vill bli medlem i Borås Hemvärnsförening!",
     JSON.stringify(formDataJson, null, 2),

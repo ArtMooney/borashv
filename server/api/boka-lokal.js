@@ -1,4 +1,5 @@
 import { messageBookingRequest } from "~~/server/content/message-booking-request.js";
+import { getEmailFrom } from "../utils/mailgun/email-from.js";
 import { useDrizzle } from "~~/server/db/client.ts";
 import { booking_requests } from "~~/server/db/schema.ts";
 
@@ -27,6 +28,7 @@ export default defineEventHandler(async (event) => {
 
   const db = useDrizzle(event.context.cloudflare.env.DB);
 
+  const emailFrom = await getEmailFrom(db);
   try {
     const booking = await db
       .insert(booking_requests)
@@ -40,7 +42,7 @@ export default defineEventHandler(async (event) => {
   }
 
   const toOwner = await sendEmail(
-    config.emailFrom,
+    emailFrom,
     config.bookingTo,
     "Jag önskar boka en lokal...",
     await messageBookingRequest(formDataJson),
